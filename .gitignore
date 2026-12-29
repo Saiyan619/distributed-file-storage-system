@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment variables (secrets)
+.env
+.env.*
+
+# Build output
+dist/
+
+# Data written at runtime by the storage nodes and master
+storage1/
+storage2/
+storage3/
+uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db

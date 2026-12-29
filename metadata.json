@@ -1,0 +1,106 @@
+[
+  {
+    "id": "372f7e2fd2d01ce2a1d71dc072acbba4c6fd25a1087cd7f153f4ec0ce37e1ede",
+    "path": "src/chunk_0.txt",
+    "chunks": {
+      "index": "0",
+      "filename": "chunk_0.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 2
+  },
+  {
+    "id": "f9e012396be65db022bd11de9308a9b40e04e492cc4ee8636c09fb83df4aa27b",
+    "path": "src/chunk_1.txt",
+    "chunks": {
+      "index": "1",
+      "filename": "chunk_1.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 2
+  },
+  {
+    "id": "86b0e1bbe2765839319e85e257c105811438d49e3cea15f0440bbe9ac33ea51c",
+    "path": "src/chunk_2.txt",
+    "chunks": {
+      "index": "2",
+      "filename": "chunk_2.txt",
+      "nodes": [
+        "http://localhost:9002",
+        "http://localhost:9001"
+      ]
+    },
+    "size": 2
+  },
+  {
+    "id": "67ad8f41a7bb0a18c45f3efd8f6a32bdcd832bcf8f3f2eb44006c03d53076e18",
+    "path": "src/chunk_3.txt",
+    "chunks": {
+      "index": "3",
+      "filename": "chunk_3.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 2
+  },
+  {
+    "id": "2e23f8b81d15612b4207db47bbf507d085ed15e02bb33a7d8ac657c511f5ecdc",
+    "path": "src/chunk_4.txt",
+    "chunks": {
+      "index": "4",
+      "filename": "chunk_4.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 2
+  },
+  {
+    "id": "e2b70895a5215ddbcabd2b3932446d2094ed69bf8521eee40ac4e3fcd3a1b021",
+    "path": "src/chunk_5.txt",
+    "chunks": {
+      "index": "5",
+      "filename": "chunk_5.txt",
+      "nodes": [
+        "http://localhost:9002",
+        "http://localhost:9001"
+      ]
+    },
+    "size": 2
+  },
+  {
+    "id": "4cd8cf8e48cfb313c2c5136ab40bd2b5f43de704542db49b85c0a2006a47832e",
+    "path": "src/chunk_6.txt",
+    "chunks": {
+      "index": "6",
+      "filename": "chunk_6.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 2
+  },
+  {
+    "id": "acac86c0e609ca906f632b0e2dacccb2b77d22b0621f20ebece1a4835b93f6f0",
+    "path": "src/chunk_7.txt",
+    "chunks": {
+      "index": "7",
+      "filename": "chunk_7.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 1
+  }
+]
