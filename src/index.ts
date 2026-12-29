@@ -115,15 +115,34 @@ for (let i = 0; i < Metadata.length; i++) {
 
   const nodeA = nodes[i % nodes.length];
   const nodeB = nodes[(i + 1) % nodes.length];
+  const backupNode = nodes[(i + 2) % nodes.length];
   console.log(`Sending chunk ${m.chunks.index} to nodes: ${nodeA}, ${nodeB}`);
   // Send m.path (e.g., "src/chunk_0.txt") with filename m.chunks.filename (e.g., "chunk_0.txt")
-  await Promise.all([
-    sendPiece(nodeA, `src/${m.chunks.filename}`, m.chunks.filename),
-    sendPiece(nodeB, `src/${m.chunks.filename}`, m.chunks.filename),
-  ]);
+  const results = await Promise.allSettled([
+  sendPiece(nodeA, m.path, m.chunks.filename),
+  sendPiece(nodeB, m.path, m.chunks.filename),
+]);
 
-  // Save the 2 nodes directly onto this chunk's metadata
-  m.chunks.nodes = [nodeA, nodeB];
+const successfulNodes: string[] = [];
+if (results[0].status === 'fulfilled') successfulNodes.push(nodeA);
+if (results[1].status === 'fulfilled') successfulNodes.push(nodeB);
+
+
+// If one primary failed, immediately fall back to the 3rd node during upload!
+if (successfulNodes.length < 2) {
+  try {
+    await sendPiece(backupNode, m.path, m.chunks.filename);
+    successfulNodes.push(backupNode);
+  } catch {
+    console.warn(`Backup node ${backupNode} also offline for ${m.chunks.filename}`);
+  }
+}
+if (successfulNodes.length === 0) {
+  throw new Error(`Upload failed: no storage nodes available for ${m.chunks.filename}`);
+}
+
+  // Record the successful nodes for this chunk in the metadata
+  m.chunks.nodes = successfulNodes;
 }
 
 // Save the updated Metadata array to metadata.json on disk

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "4f0bb8b021148330f802bd0689e9cba80123c231cc40adb1ce0ce3dd230ecf95",
+    "path": "src/chunk_0.txt",
+    "chunks": {
+      "index": "0",
+      "filename": "chunk_0.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "8c6397e61360194342f23c17b4df11f6c2a0f27b53ac12df85898672012751af",
+    "path": "src/chunk_1.txt",
+    "chunks": {
+      "index": "1",
+      "filename": "chunk_1.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "79b1ce1ec94bd97c2f68f78cb90f225132099a2e8fc3330567b474bd844f07ba",
+    "path": "src/chunk_2.txt",
+    "chunks": {
+      "index": "2",
+      "filename": "chunk_2.txt",
+      "nodes": [
+        "http://localhost:9002",
+        "http://localhost:9001"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "f0135f8bd5f9ea231d54e56bced579b996128438cf2ddab11a0d77b48c82e30b",
+    "path": "src/chunk_3.txt",
+    "chunks": {
+      "index": "3",
+      "filename": "chunk_3.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "babaebee792dcf36e0864d142937e102aa35ecc56fe28d4f824b20861f314a7b",
+    "path": "src/chunk_4.txt",
+    "chunks": {
+      "index": "4",
+      "filename": "chunk_4.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "8f85a1f68287d5807175eabf5436dc6734ad59cf5695f66cad6cedfa3d44d174",
+    "path": "src/chunk_5.txt",
+    "chunks": {
+      "index": "5",
+      "filename": "chunk_5.txt",
+      "nodes": [
+        "http://localhost:9002",
+        "http://localhost:9001"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "8963c3866da71f83042f729b5e93c8c8bc797ef9e3feb5632db62a7544bfef02",
+    "path": "src/chunk_6.txt",
+    "chunks": {
+      "index": "6",
+      "filename": "chunk_6.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "dbb2f16f0e1c5962751546936779d9a4ae307ea40c4d73afa55ba57e30c5ec50",
+    "path": "src/chunk_7.txt",
+    "chunks": {
+      "index": "7",
+      "filename": "chunk_7.txt",
+      "nodes": [
+        "http://localhost:9001",
+        "http://localhost:9002"
+      ]
+    },
+    "size": 1048576
+  },
+  {
+    "id": "8241f9dd9b95539e4131c84f648cc19afe6af91d7cd98f293210dc5869b9bfb8",
+    "path": "src/chunk_8.txt",
+    "chunks": {
+      "index": "8",
+      "filename": "chunk_8.txt",
+      "nodes": [
+        "http://localhost:9002",
+        "http://localhost:9001"
+      ]
+    },
+    "size": 89296
+  }
+]
