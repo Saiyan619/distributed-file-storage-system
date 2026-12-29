@@ -131,16 +131,12 @@ curl -o rebuilt.txt http://localhost:3000/download
 - **Why stream files?** Uploads are piped to disk and downloads are streamed chunk by chunk, so memory use stays roughly the same whatever the file size.
 - **Why keep storage nodes simple?** All placement and file knowledge lives in the master, so nodes can be added or replaced without them having to coordinate with each other. GFS uses the same split.
 
-## Known limitations
+## Known limitations(Currently WIP)
 
-This is a learning prototype, and these are the known gaps:
-
-- **One file at a time.** Chunk names (`chunk_0.txt`, …) are not unique per file, and metadata is not grouped by file, so a second upload overwrites the first.
-- **An upload needs both copies to succeed.** If either node chosen for a chunk is down, the whole upload fails, instead of picking another live node.
 - **The master is a single point of failure.** `metadata.json` lives only on the master's disk. If it is lost, the chunks on the nodes can no longer be put back together.
 - **Repair is manual.** Nothing runs health checks on a schedule or starts repair automatically. If repair fails partway through, the chunks it already fixed are not recorded in `metadata.json`.
 - **Single machine.** All nodes run on `localhost`, so real network problems such as delays and partitions are not tested.
-- **Housekeeping.** Temporary upload files are not deleted, there is no delete operation, and ports and paths are hardcoded.
+- **Housekeeping.** Temporary upload files are not deleted, there is no delete operation, and ports and paths are hardcoded. Reason being that it's in Local
 
 ## Roadmap
 
