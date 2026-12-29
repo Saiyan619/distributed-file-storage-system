@@ -16,6 +16,7 @@ const createFile = async() => {
 
 
 
+// this file isnt available in the repo, so youll need to create it first before running this function
 const file = "src/hello.txt"
 const readAndChunkFiles = async() => {
     const fileStats = await stat(file);
