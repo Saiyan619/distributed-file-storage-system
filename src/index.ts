@@ -56,7 +56,7 @@ async function fetchChunkWithFallback(
 
       return buffer; // Success! Return the chunk immediately
     } catch (err: any) {
-      console.warn(`⚠️ Failed fetching ${filename} from ${nodeUrl}: ${err.message}. Trying backup node...`);
+      console.warn(`Failed fetching ${filename} from ${nodeUrl}: ${err.message}. Trying backup node...`);
     }
   }
 
@@ -80,7 +80,8 @@ const recieveFileAndChunks = async(req:Request, res:Response) => {
         const fileStats = await stat(tempath);
         let filesize = fileStats.size;
         console.log("File size:", filesize)
-        const chunkSize = 2;
+        // const chunkSize = 2;
+        const chunkSize = 1024 * 1024;
         let chunk = 0;
         const chunks = Math.ceil(filesize / chunkSize);
         while (chunk < chunks) {
@@ -128,10 +129,14 @@ for (let i = 0; i < Metadata.length; i++) {
 // Save the updated Metadata array to metadata.json on disk
 await writeFile('metadata.json', JSON.stringify(Metadata, null, 2), 'utf-8');
 console.log("Final Metadata:", JSON.stringify(Metadata, null, 2));
+
+    return res.status(200).json({ message: 'Uploaded', chunks: Metadata.length })
+
     } catch (error) {
         console.error('Error receiving file:', error);
         res.status(500).send('Internal Server Error');
     }
+
 }
 
 const getData = async(req: Request, res: Response) => {
@@ -154,6 +159,9 @@ const getData = async(req: Request, res: Response) => {
       res.write(chunkBuffer);
     }
     res.end();
+    // finding out that returning a response after writing to the response stream causes an error. So commenting out the below line.
+    // will find another way to send a response after writing to the response stream.
+    // return res.status(200).json({ message: 'Download complete' });
     } catch (err: any) {
     console.error('Download failed:', err.message);
     if (!res.headersSent) {
@@ -233,7 +241,7 @@ const repair = async(req: Request, res: Response) => {
       }
 
        const sourceNode = survivingNodes[0];
-      console.log(`🔧 Repairing ${filename}: copying from ${sourceNode} -> ${spareNode}`);
+      console.log(`Repairing ${filename}: copying from ${sourceNode} -> ${spareNode}`);
 
       // 5. Fetch the chunk from the surviving node
       const downloadRes = await fetch(`${sourceNode}/download/${filename}`);
