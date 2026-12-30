@@ -4,6 +4,12 @@ A prototype distributed file store written in TypeScript and Node.js. A master s
 
 The project is modeled on the master/chunk-server design used by Google's GFS and Hadoop's HDFS, scaled down to run on one machine.
 
+for this project, these were the few articles that i found useful:
+https://pages.cs.wisc.edu/~remzi/Classes/739/Web/Papers/gfs.pdf
+https://dropbox.tech/infrastructure/streaming-file-synchronization
+https://reintech.io/blog/building-a-distributed-file-storage-system-in-go
+https://www.systemdesignhandbook.com/blog/distributed-file-storage/
+
 ## Features
 
 - **Chunking**: uploaded files are split into 1 MB chunks, and the file is streamed to disk so it never has to fit in memory.
